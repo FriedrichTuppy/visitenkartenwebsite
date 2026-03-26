@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>80s Business Card</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle at top, #2b1055 0%, #12021f 45%, #05010c 100%);
+      font-family: Arial, Helvetica, sans-serif;
+      color: #fff;
+      padding: 24px;
+    }
+
+    .card {
+      position: relative;
+      width: 680px;
+      max-width: 100%;
+      aspect-ratio: 1.75 / 1;
+      background:
+        linear-gradient(135deg, rgba(0,255,255,0.08), rgba(255,0,153,0.08)),
+        linear-gradient(180deg, #14051f 0%, #0b0313 100%);
+      border: 2px solid #00f7ff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow:
+        0 0 8px #00f7ff,
+        0 0 24px rgba(0,247,255,0.5),
+        0 0 40px rgba(255,0,153,0.25);
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(
+          to bottom,
+          rgba(255,255,255,0.05) 0px,
+          rgba(255,255,255,0.05) 1px,
+          transparent 2px,
+          transparent 4px
+        );
+      mix-blend-mode: soft-light;
+      pointer-events: none;
+    }
+
+    .sun {
+      position: absolute;
+      top: 36px;
+      right: 44px;
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      background:
+        linear-gradient(to bottom, #ffde59 0%, #ff6ec7 80%);
+      box-shadow:
+        0 0 20px rgba(255,110,199,0.65),
+        0 0 50px rgba(255,110,199,0.35);
+    }
+
+    .sun::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background:
+        repeating-linear-gradient(
+          to bottom,
+          transparent 0 10px,
+          rgba(20,5,31,0.85) 10px 14px
+        );
+    }
+
+    .grid {
+      position: absolute;
+      left: -10%;
+      right: -10%;
+      bottom: -8%;
+      height: 45%;
+      background:
+        linear-gradient(to top, rgba(255,0,153,0.12), transparent 70%),
+        repeating-linear-gradient(
+          to right,
+          rgba(0,247,255,0.3) 0 2px,
+          transparent 2px 48px
+        ),
+        repeating-linear-gradient(
+          to top,
+          rgba(0,247,255,0.25) 0 2px,
+          transparent 2px 34px
+        );
+      transform: perspective(220px) rotateX(70deg);
+      transform-origin: bottom;
+      border-top: 2px solid rgba(0,247,255,0.7);
+      box-shadow: 0 0 18px rgba(0,247,255,0.25);
+    }
+
+    .content {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 40px 42px;
+    }
+
+    .topline {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #00f7ff;
+      margin-bottom: 10px;
+      text-shadow: 0 0 8px rgba(0,247,255,0.8);
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      line-height: 0.95;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #ff4fd8;
+      text-shadow:
+        0 0 6px rgba(255,79,216,0.9),
+        0 0 18px rgba(255,79,216,0.55);
+      max-width: 70%;
+    }
+
+    .subtitle {
+      margin-top: 10px;
+      font-size: 0.95rem;
+      color: #f7d8ff;
+      letter-spacing: 0.08em;
+    }
+
+    .bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 20px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(0,247,255,0.35);
+    }
+
+    .info {
+      display: grid;
+      gap: 8px;
+      font-size: 0.95rem;
+    }
+
+    .info span {
+      color: #00f7ff;
+      min-width: 90px;
+      display: inline-block;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.78rem;
+    }
+
+    .logo {
+      font-size: 1.15rem;
+      font-weight: bold;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #fff36b;
+      text-shadow:
+        0 0 8px rgba(255,243,107,0.8),
+        0 0 18px rgba(255,243,107,0.4);
+      white-space: nowrap;
+    }
+
+    @media (max-width: 640px) {
+      .card {
+        aspect-ratio: auto;
+      }
+
+      .content {
+        padding: 28px 24px;
+        gap: 28px;
+      }
+
+      .topline,
+      .bottom {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      h1 {
+        max-width: 100%;
+      }
+
+      .sun {
+        width: 100px;
+        height: 100px;
+        top: 20px;
+        right: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="sun"></div>
+    <div class="grid"></div>
+
+    <div class="content">
+      <div class="topline">
+        <div>
+          <div class="tag">Digital Design · Since 1987</div>
+          <h1>Max Neon</h1>
+          <p class="subtitle">Creative Coding · Visual Systems · Retro Futures</p>
+        </div>
+      </div>
+
+      <div class="bottom">
+        <div class="info">
+          <div><span>Web</span> www.maxneon.studio</div>
+          <div><span>Mail</span> hello@maxneon.studio</div>
+          <div><span>Phone</span> +43 123 456 789</div>
+        </div>
+        <div class="logo">MN//80</div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
